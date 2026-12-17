@@ -28,7 +28,9 @@
   "badges_description",
   "go_to_badges",
   "badges_column_break",
-  "go_to_energy_point_rule"
+  "go_to_energy_point_rule",
+  "web_app_tab",
+  "enable_web_app"
  ],
  "fields": [
   {
@@ -146,12 +148,24 @@
    "fieldname": "go_to_energy_point_rule",
    "fieldtype": "Button",
    "label": "Edit Energy Point Rules"
+  },
+  {
+   "fieldname": "web_app_tab",
+   "fieldtype": "Tab Break",
+   "label": "Web App"
+  },
+  {
+   "default": "1",
+   "description": "When on, this site serves the Samaaja app: its pages answer at /, /login, /events and the other Samaaja addresses. Turn this off on a site that uses Samaaja only as a backend for another app - those addresses then go back to Frappe (Frappe's own login and home page), while Samaaja's APIs and data keep working.",
+   "fieldname": "enable_web_app",
+   "fieldtype": "Check",
+   "label": "Serve Samaaja Web App"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-03-25 10:25:48.690069",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Samaaja",
  "name": "Samaaja Settings",

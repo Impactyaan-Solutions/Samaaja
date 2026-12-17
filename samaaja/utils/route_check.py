@@ -3,7 +3,7 @@
 import frappe
 from frappe.website.router import get_doctypes_with_web_view, get_pages
 
-from samaaja.utils.spa_router import vue_config
+from samaaja.utils.spa_router import vue_config, web_app_enabled
 
 # Frappe handles these before our routing function is ever asked, so a Vue
 # screen with one of these names would simply never load. They are fixed
@@ -111,7 +111,7 @@ def check_conflicts():
 
 def validate_route_not_claimed(doc, method=None):
     """Stops someone creating a Web Page at an address Vue already uses."""
-    if not doc.route:
+    if not doc.route or not web_app_enabled():
         return
     top = doc.route.strip("/").split("/")[0]
     if top in set(vue_config()["routes"]):
