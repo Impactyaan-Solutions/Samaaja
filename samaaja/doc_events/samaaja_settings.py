@@ -2,6 +2,16 @@ import frappe
 from frappe.utils.password import get_decrypted_password
 
 
+def on_update(doc, method):
+    # Frappe caches rendered pages and 404s per address. Switching the web app
+    # on or off changes who answers every address, so drop those caches or
+    # the old pages keep being served until they expire.
+    if doc.has_value_changed("enable_web_app"):
+        from frappe.website.utils import clear_website_cache
+
+        clear_website_cache()
+
+
 def validate(doc, method):
     if doc.enable_otp_login and not _sms_is_configured():
         frappe.throw(

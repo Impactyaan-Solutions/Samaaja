@@ -212,6 +212,15 @@ scheduler_events = {
 # samaaja/utils/spa_router.py for the rules it applies.
 website_path_resolver = ["samaaja.utils.spa_router.resolve_spa_path"]
 
+# Frappe reads /index as "the home page", which for a logged-out visitor is
+# Frappe's own /login - so /index slipped past the Vue check above and showed
+# Frappe's login. Send it to / instead, which is the same page either way:
+# the Vue landing page, or Frappe's home page when the web app is switched off.
+website_redirects = [
+    {"source": "/index", "target": "/"},
+    {"source": "/index.html", "target": "/"},
+]
+
 # Removed with the legacy Jinja pages:
 #   page_renderer          -> samaaja/page_renderers.py is gone; keeping this
 #                             line would crash every page load.
@@ -249,7 +258,8 @@ doc_events = {
         "validate": "samaaja.doc_events.user_metadata.on_save"
     },
     "Samaaja Settings": {
-        "validate": "samaaja.doc_events.samaaja_settings.validate"
+        "validate": "samaaja.doc_events.samaaja_settings.validate",
+        "on_update": "samaaja.doc_events.samaaja_settings.on_update"
     },
     "Social Login Key": {
         "validate": "samaaja.doc_events.samaaja_settings.validate_social_login_key",
